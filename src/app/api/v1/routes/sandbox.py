@@ -51,14 +51,14 @@ async def upload_bbt_csv(
 
     try:
         analysis = analyze_bbt(df, forecast_steps=horizon)
-    except Exception as exc:  # noqa: BLE001 - report fitting failures to the client
+    except Exception as exc:
         raise HTTPException(
             status_code=422, detail=f"Model fitting failed: {exc}"
         ) from exc
 
     return SandboxAnalysisResponse(
         filename=file.filename,
-        n_obs=int(len(analysis.observed)),
+        n_obs=len(analysis.observed),
         date_start=analysis.observed.index[0].strftime("%Y-%m-%d"),
         date_end=analysis.observed.index[-1].strftime("%Y-%m-%d"),
         params=ModelParams(
